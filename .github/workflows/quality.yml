@@ -1,0 +1,82 @@
+name: quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate JSON files
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          bad = []
+          for p in pathlib.Path('.').rglob('*.json'):
+              if '.git' in p.parts:
+                  continue
+              try:
+                  json.loads(p.read_text())
+              except Exception as e:
+                  bad.append(f"{p}: {e}")
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          print("all JSON files valid")
+          PY
+
+      - name: Lint YAML
+        run: |
+          pip install --quiet yamllint
+          if compgen -G "detections/sigma-rules/*.yml" > /dev/null || compgen -G "detections/sigma-rules/*.yaml" > /dev/null; then
+            yamllint -d '{extends: relaxed, rules: {line-length: {max: 160}}}' detections/sigma-rules/
+          else
+            echo "no Sigma rules yet, skipping"
+          fi
+          yamllint -d '{extends: relaxed, rules: {line-length: {max: 160}}}' .github/workflows/
+        shell: bash
+
+      - name: Validate Sigma rules
+        run: |
+          if compgen -G "detections/sigma-rules/*.yml" > /dev/null; then
+            pip install --quiet sigma-cli
+            sigma check detections/sigma-rules/
+          else
+            echo "no Sigma rules yet, skipping"
+          fi
+        shell: bash
+
+      - name: Check CSV test matrix parses
+        run: |
+          python - <<'PY'
+          import csv, sys
+          with open('tests/atomic-test-matrix.csv') as f:
+              rows = list(csv.DictReader(f))
+          if not rows:
+              print("test matrix is empty"); sys.exit(1)
+          allowed = {'not-tested', 'pass', 'fail'}
+          bad = [r['use_case_id'] for r in rows if r['status'] not in allowed]
+          if bad:
+              print("invalid status values for:", bad); sys.exit(1)
+          print(f"{len(rows)} test rows, all status values valid")
+          PY
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan for committed secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
