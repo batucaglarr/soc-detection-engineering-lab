@@ -63,9 +63,22 @@ Recorded during build so the lab can be rebuilt reproducibly.
 
 | Component | Version | Date recorded |
 |---|---|---|
-| Wazuh | to be recorded | |
+| Wazuh (manager, indexer, dashboard) | 4.14.12 | 2026-12-27 |
+| Docker Compose source | `wazuh/wazuh-docker`, tag `v4.14.12` | 2026-12-27 |
 | Sysmon | to be recorded | |
 | Sysmon config | to be recorded | |
 | Windows endpoint | to be recorded | |
 | Ubuntu Server | to be recorded | |
 | Atomic Red Team | to be recorded | |
+
+### Why Wazuh 4.x rather than 5.0
+
+Wazuh 5.0.0 was the latest release at the time this lab was built, eleven days old. The 4.x
+line was chosen instead, at its most recent patch release, for two reasons. First, detection
+rule syntax, decoder behaviour and troubleshooting material are documented far more widely
+for 4.x, which matters in a lab whose output is rules rather than infrastructure. Second, a
+major release that recent carries a higher chance of behaviour changes that would be hard to
+distinguish from mistakes in a detection under test.
+
+The trade-off is accepted deliberately: this lab is not demonstrating currency with the
+newest release, it is demonstrating detection engineering on a stable platform.
