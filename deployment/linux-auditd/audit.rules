@@ -1,0 +1,40 @@
+## Starter audit ruleset for the SOC detection lab
+## Scope is deliberately narrow: only what the documented use cases need.
+## A broad ruleset floods the indexer and makes false-positive analysis harder.
+
+# Remove any existing rules
+-D
+
+# Buffer size
+-b 8192
+
+# Failure mode: 1 = printk
+-f 1
+
+## Identity and credential files (UC-010, UC-012)
+-w /etc/passwd -p wa -k identity_change
+-w /etc/shadow -p r -k shadow_access
+-w /etc/group -p wa -k identity_change
+-w /etc/gshadow -p wa -k identity_change
+
+## Privilege escalation configuration (UC-009)
+-w /etc/sudoers -p wa -k sudoers_change
+-w /etc/sudoers.d/ -p wa -k sudoers_change
+
+## Sudo execution (UC-009)
+-w /usr/bin/sudo -p x -k sudo_exec
+
+## SSH server configuration (UC-008)
+-w /etc/ssh/sshd_config -p wa -k sshd_config_change
+
+## Scheduled task equivalents (UC-011 Linux counterpart)
+-w /etc/crontab -p wa -k cron_change
+-w /etc/cron.d/ -p wa -k cron_change
+-w /var/spool/cron/ -p wa -k cron_change
+
+## Systemd unit changes (persistence)
+-w /etc/systemd/system/ -p wa -k systemd_change
+
+## Uncomment to log all execve syscalls.
+## Warning: very high volume. Enable only for a specific test window.
+# -a always,exit -F arch=b64 -S execve -k exec_all
