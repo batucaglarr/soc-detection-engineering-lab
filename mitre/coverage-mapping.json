@@ -1,0 +1,20 @@
+{
+  "name": "SOC Detection Engineering Lab - ATT&CK coverage",
+  "description": "Mapping of lab detections to MITRE ATT&CK techniques. Coverage reflects validated detections only; planned and untested rules are listed with their status and are not counted as coverage.",
+  "domain": "enterprise-attack",
+  "generated": null,
+  "techniques": [
+    { "use_case": "UC-001", "technique_id": "T1110.001", "tactic": "credential-access", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-002", "technique_id": "T1110.003", "tactic": "credential-access", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-003", "technique_id": "T1059.001", "tactic": "execution", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-004", "technique_id": "T1136.001", "tactic": "persistence", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-005", "technique_id": "T1098", "tactic": "persistence", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-006", "technique_id": "T1059", "tactic": "execution", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-007", "technique_id": "T1547.001", "tactic": "persistence", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-008", "technique_id": "T1110.001", "tactic": "credential-access", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-009", "technique_id": "T1548.003", "tactic": "privilege-escalation", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-010", "technique_id": "T1565.001", "tactic": "impact", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-011", "technique_id": "T1053.005", "tactic": "execution", "rule_status": "planned", "validation_status": "not-tested" },
+    { "use_case": "UC-012", "technique_id": "T1098", "tactic": "persistence", "rule_status": "planned", "validation_status": "not-tested" }
+  ]
+}

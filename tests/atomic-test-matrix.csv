@@ -1,0 +1,13 @@
+use_case_id,technique_id,test_name,platform,test_source,prerequisites,expected_telemetry,expected_rule_id,test_date,environment,actual_result,status,notes
+UC-001,T1110.001,Failed logon sequence against single account,Windows,Atomic Red Team,Lab test account exists,Security 4625 x N then 4624,,,,,not-tested,
+UC-002,T1110.003,Low-volume attempts across multiple accounts,Windows,Atomic Red Team,Several lab test accounts exist,Security 4625 across distinct TargetUserName,,,,,not-tested,
+UC-003,T1059.001,Encoded PowerShell command,Windows,Atomic Red Team,Script block logging enabled,Sysmon 1 and Security 4104,,,,,not-tested,
+UC-004,T1136.001,Create local user account,Windows,Atomic Red Team,Administrative context in lab VM,Security 4720 and 4722,,,,,not-tested,
+UC-005,T1098,Add account to Administrators group,Windows,Manual,Lab test account exists,Security 4732,,,,,not-tested,
+UC-006,T1059,Spawn interpreter from unexpected parent,Windows,Manual,Sysmon event ID 1 confirmed arriving,Sysmon 1 with ParentImage,,,,,not-tested,
+UC-007,T1547.001,Write and remove Run key value,Windows,Atomic Red Team,Sysmon registry events enabled,Sysmon 12/13/14,,,,,not-tested,
+UC-008,T1110.001,Failed SSH authentication sequence,Linux,Manual,SSH reachable from lab host only,auth.log failed password entries,,,,,not-tested,
+UC-009,T1548.003,Sudo by non-administrative account and sudoers edit,Linux,Manual,auditd rules loaded,auditd sudo_exec and sudoers_change,,,,,not-tested,
+UC-010,T1565.001,Modify monitored configuration file,Linux,Manual,FIM configured on path,Wazuh FIM event and auditd write record,,,,,not-tested,
+UC-011,T1053.005,Create and remove scheduled task,Windows,Atomic Red Team,Object access auditing enabled,Security 4698 and Sysmon 1,,,,,not-tested,
+UC-012,T1098,Reset password of lab test account,Windows,Manual,Administrative context in lab VM,Security 4724 and 4738,,,,,not-tested,
