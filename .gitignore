@@ -1,0 +1,36 @@
+# Secrets and local config
+.env
+*.key
+*.pem
+credentials*
+certs/
+
+# Wazuh / container runtime data
+deployment/wazuh/wazuh-docker/
+config/wazuh_indexer_ssl_certs/
+*.log
+
+# Large evidence / telemetry (keep manifests, not data)
+tests/test-events/*.evtx
+tests/test-events/*.pcap
+tests/test-events/*.zip
+!tests/test-events/.gitkeep
+!tests/test-events/README.md
+
+# Virtual machine artifacts
+*.vdi
+*.vmdk
+*.vhdx
+*.iso
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
